@@ -1,0 +1,6 @@
+This is a basic Calculator JavaFX API
+
+To start up the API, please navigate to java/com.example.calculatorjfxapi/CalcController
+
+Initial Launch 10/27/2026:
+Calculator API is basic can perform basic task such as addition, subtraction, multiplication, and division expressions

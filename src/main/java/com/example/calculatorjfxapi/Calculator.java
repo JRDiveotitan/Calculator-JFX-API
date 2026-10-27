@@ -1,0 +1,61 @@
+package com.example.calculatorjfxapi;
+
+public class Calculator {
+    public double add(double a, double b) {
+        return a + b;
+    }
+
+    public double sub(double a, double b) {
+        return a - b;
+    }
+
+    public double mul(double a, double b) {
+        return a * b;
+    }
+
+    public double div(double a, double b) {
+        if (b == 0) {
+            throw new ArithmeticException("Division by zero");
+        }
+        return a / b;
+    }
+
+    public double evaluate(String expression) {
+        //corrects operators
+        expression = expression.replace("×", "*").replace("÷", "/").replace("−", "-");
+
+        double result = 0;//total result
+        char op = 'c';//initial operator
+        StringBuilder number = new StringBuilder();//collects digits of current number
+
+        //for loop
+        for (int i = 0; i < expression.length(); i++) {
+            char ch = expression.charAt(i); //current character
+
+            if (Character.isDigit(ch)) {
+                number.append(ch); //builds number if still building
+            }
+
+            //Hit an operator OR reached last character
+            if (!Character.isDigit(ch) || i == expression.length() - 1) {
+                double value = Double.parseDouble(number.toString());//converts digits to a number
+                result = apply(result, op, value);//runs calculation to total
+                op = ch;//remembers the operator
+                number.setLength(0);//resets for the next number
+            }
+
+
+        }
+        return result; //answer
+    }
+
+    public double apply(double a, char op, double b) {
+        return switch (op) {
+            case '+' -> add(a, b);
+            case '-' -> sub(a, b);
+            case '*' -> mul(a, b);
+            case '/' -> div(a, b);
+            default -> throw new IllegalArgumentException("Unknown operator");
+        };
+    }
+}
