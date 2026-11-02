@@ -49,6 +49,7 @@ public class CalcController {
             double result = calculator.evaluate(text);
             display.setText(String.valueOf(result));
         } catch (ArithmeticException | IllegalArgumentException ex) {
+            ex.printStackTrace();
             display.setText("Error");
         }
     }

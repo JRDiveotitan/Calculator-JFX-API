@@ -20,17 +20,28 @@ public class Calculator {
         return a / b;
     }
 
+    public double power(double a, double b) {
+        if (a == 0) {
+            return 0;
+        }
+        if (b == 0) {
+            return 1;
+        }
+        return Math.pow(a, b);
+    }
+
     public double evaluate(String expression) {
         //corrects operators
         expression = expression.replace("×", "*").replace("÷", "/").replace("−", "-");
 
         double result = 0;//total result
-        char op = 'c';//initial operator
+        char op = '+';//initial operator
         StringBuilder number = new StringBuilder();//collects digits of current number
 
         //for loop
         for (int i = 0; i < expression.length(); i++) {
             char ch = expression.charAt(i); //current character
+            //System.out.println("operator: " + ch + " code: " + (int) ch);
 
             if (Character.isDigit(ch)) {
                 number.append(ch); //builds number if still building
@@ -43,8 +54,6 @@ public class Calculator {
                 op = ch;//remembers the operator
                 number.setLength(0);//resets for the next number
             }
-
-
         }
         return result; //answer
     }
@@ -55,6 +64,7 @@ public class Calculator {
             case '-' -> sub(a, b);
             case '*' -> mul(a, b);
             case '/' -> div(a, b);
+            case '^' -> power(a, b);
             default -> throw new IllegalArgumentException("Unknown operator");
         };
     }

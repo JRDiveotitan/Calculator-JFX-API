@@ -96,5 +96,10 @@
             <Font size="20.0" />
          </font>
       </Button>
+      <Button fx:id="powerB" layoutX="66.0" layoutY="164.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="77.5" prefWidth="77.5" text="^">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Button>
    </children>
 </Pane>
