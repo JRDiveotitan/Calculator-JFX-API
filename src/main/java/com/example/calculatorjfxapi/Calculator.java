@@ -30,6 +30,13 @@ public class Calculator {
         return Math.pow(a, b);
     }
 
+    public double root(double a) {
+        if (a == 0) {
+            return 0;
+        }
+        return Math.sqrt(a);
+    }
+
     public double evaluate(String expression) {
         //corrects operators
         expression = expression.replace("×", "*").replace("÷", "/").replace("−", "-");
@@ -37,11 +44,17 @@ public class Calculator {
         double result = 0;//total result
         char op = '+';//initial operator
         StringBuilder number = new StringBuilder();//collects digits of current number
+        boolean rootNext = false;// true when the next number should be square-rooted
 
         //for loop
         for (int i = 0; i < expression.length(); i++) {
             char ch = expression.charAt(i); //current character
             //System.out.println("operator: " + ch + " code: " + (int) ch);
+
+            if (ch == '√') {
+                rootNext = true;
+                continue; // skip the rest of this iteration
+            }
 
             if (Character.isDigit(ch)) {
                 number.append(ch); //builds number if still building
@@ -50,6 +63,13 @@ public class Calculator {
             //Hit an operator OR reached last character
             if (!Character.isDigit(ch) || i == expression.length() - 1) {
                 double value = Double.parseDouble(number.toString());//converts digits to a number
+                if (rootNext) {
+                    if (value < 0) {
+                        value = -value;
+                    }
+                    value = root(value);
+                    rootNext = false; // reset so the following numbers aren't rooted
+                }
                 result = apply(result, op, value);//runs calculation to total
                 op = ch;//remembers the operator
                 number.setLength(0);//resets for the next number
