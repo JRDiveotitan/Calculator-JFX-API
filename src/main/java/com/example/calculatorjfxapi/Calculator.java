@@ -45,6 +45,7 @@ public class Calculator {
         char op = '+';//initial operator
         StringBuilder number = new StringBuilder();//collects digits of current number
         boolean rootNext = false;// true when the next number should be square-rooted
+        boolean negateNext = false;// true when there is a negative
 
         //for loop
         for (int i = 0; i < expression.length(); i++) {
@@ -56,6 +57,11 @@ public class Calculator {
                 continue; // skip the rest of this iteration
             }
 
+            if (ch == '-' && number.length() == 0) {
+                negateNext = !negateNext;
+                continue;
+            }
+
             if (Character.isDigit(ch)) {
                 number.append(ch); //builds number if still building
             }
@@ -64,11 +70,12 @@ public class Calculator {
             if (!Character.isDigit(ch) || i == expression.length() - 1) {
                 double value = Double.parseDouble(number.toString());//converts digits to a number
                 if (rootNext) {
-                    if (value < 0) {
-                        value = -value;
-                    }
                     value = root(value);
-                    rootNext = false; // reset so the following numbers aren't rooted
+                    rootNext = false; // reset root
+                }
+                if (negateNext) {
+                    value = -value;
+                    negateNext = false; // reset negate
                 }
                 result = apply(result, op, value);//runs calculation to total
                 op = ch;//remembers the operator

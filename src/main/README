@@ -7,3 +7,11 @@ Calculator API is basic can perform basic task such as addition, subtraction, mu
 
 Update 11/1/2026:
 Added exponents (power button "^") to the calculator.
+
+Update 11/9/2026:
+Added roots to the calculator.
+Negative numbers are probably next to work on.
+
+Update 11/17/2026:
+Added the ability to input negative numbers.
+They work properly with all current signs.
