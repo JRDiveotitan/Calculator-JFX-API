@@ -86,22 +86,32 @@
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="backB" layoutX="151.0" layoutY="164.0" mnemonicParsing="false" onAction="#onBackspaceClick" prefHeight="77.5" prefWidth="77.5" text="⌫">
+      <Button fx:id="backB" layoutX="169.0" layoutY="164.0" mnemonicParsing="false" onAction="#onBackspaceClick" prefHeight="60.0" prefWidth="60.0" text="⌫">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="clearB" layoutX="151.0" layoutY="247.0" mnemonicParsing="false" onAction="#onClearClick" prefHeight="77.5" prefWidth="77.5" text="C">
+      <Button fx:id="clearB" layoutX="169.0" layoutY="233.0" mnemonicParsing="false" onAction="#onClearClick" prefHeight="60.0" prefWidth="60.0" text="C">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="powerB" layoutX="66.0" layoutY="164.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="77.5" prefWidth="77.5" text="^">
+      <Button fx:id="powerB" layoutX="96.0" layoutY="164.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="60.0" prefWidth="60.0" text="^">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="powerB1" layoutX="66.0" layoutY="247.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="77.5" prefWidth="77.5" text="√">
+      <Button fx:id="powerB1" layoutX="96.0" layoutY="233.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="60.0" prefWidth="60.0" text="√">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Button>
+      <Button fx:id="percentB" layoutX="23.0" layoutY="164.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="60.0" prefWidth="60.0" text="\%">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Button>
+      <Button fx:id="piB" layoutX="23.0" layoutY="233.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="60.0" prefWidth="60.0" text="π">
          <font>
             <Font size="20.0" />
          </font>

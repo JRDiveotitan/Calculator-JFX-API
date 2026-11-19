@@ -15,3 +15,7 @@ Negative numbers are probably next to work on.
 Update 11/17/2026:
 Added the ability to input negative numbers.
 They work properly with all current signs.
+
+Update 11/19/2026:
+Added Percents and PI to the calculator
+Note: As of right now have to do 5 * PI instead of 5PI

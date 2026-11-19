@@ -37,6 +37,13 @@ public class Calculator {
         return Math.sqrt(a);
     }
 
+    public double percent(double a) {
+        if (a == 0) {
+            return 0;
+        }
+        return a / 100;
+    }
+
     public double evaluate(String expression) {
         //corrects operators
         expression = expression.replace("×", "*").replace("÷", "/").replace("−", "-");
@@ -52,6 +59,10 @@ public class Calculator {
             char ch = expression.charAt(i); //current character
             //System.out.println("operator: " + ch + " code: " + (int) ch);
 
+            if (Character.isDigit(ch)) {
+                number.append(ch); //builds number if still building
+            }
+
             if (ch == '√') {
                 rootNext = true;
                 continue; // skip the rest of this iteration
@@ -62,12 +73,24 @@ public class Calculator {
                 continue;
             }
 
-            if (Character.isDigit(ch)) {
-                number.append(ch); //builds number if still building
+            if (ch == 'π') {
+                if (number.length() > 0) {
+                    throw new IllegalArgumentException("Need an operator before π");
+                }
+                number.append(Math.PI);
+            }
+
+            if (ch == '%') {
+                if (number.length() == 0) {
+                    throw new IllegalArgumentException("Need an operator before %");
+                }
+                double pct = percent(Double.parseDouble(number.toString()));
+                number.setLength(0);
+                number.append(pct);
             }
 
             //Hit an operator OR reached last character
-            if (!Character.isDigit(ch) || i == expression.length() - 1) {
+            if ((!Character.isDigit(ch) && ch != 'π' && ch != '%') || i == expression.length() - 1) {
                 double value = Double.parseDouble(number.toString());//converts digits to a number
                 if (rootNext) {
                     value = root(value);
@@ -77,6 +100,7 @@ public class Calculator {
                     value = -value;
                     negateNext = false; // reset negate
                 }
+
                 result = apply(result, op, value);//runs calculation to total
                 op = ch;//remembers the operator
                 number.setLength(0);//resets for the next number
