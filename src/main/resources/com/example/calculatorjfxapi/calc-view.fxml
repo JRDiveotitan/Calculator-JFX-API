@@ -4,114 +4,114 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.calculatorjfxapi.CalcController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #2b2b2b;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.calculatorjfxapi.CalcController">
    <children>
-      <Button fx:id="divideB" layoutX="507.0" layoutY="164.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="77.5" prefWidth="77.5" text="÷">
+      <Button fx:id="divideB" layoutX="507.0" layoutY="164.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="77.5" prefWidth="77.5" style="-fx-background-color: lightgray;" text="÷">
          <font>
-            <Font size="20.0" />
+            <Font size="35.0" />
          </font>
       </Button>
-      <Button fx:id="multiplyB" layoutX="425.0" layoutY="164.5" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="77.5" prefWidth="77.5" text="×">
+      <Button fx:id="multiplyB" layoutX="425.0" layoutY="164.5" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="77.5" prefWidth="77.5" style="-fx-background-color: lightgray;" text="×">
          <font>
-            <Font size="20.0" />
+            <Font size="35.0" />
          </font>
       </Button>
-      <Button fx:id="addB" layoutX="425.0" layoutY="247.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="77.5" prefWidth="77.5" text="+">
+      <Button fx:id="addB" layoutX="425.0" layoutY="247.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="77.5" prefWidth="77.5" style="-fx-background-color: lightgray;" text="+">
          <font>
-            <Font size="20.0" />
+            <Font size="35.0" />
          </font>
       </Button>
-      <Button fx:id="subtractB" layoutX="507.5" layoutY="247.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="77.5" prefWidth="77.5" text="−">
+      <Button fx:id="subtractB" layoutX="507.5" layoutY="247.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="77.5" prefWidth="77.5" style="-fx-background-color: lightgray;" text="−">
          <font>
-            <Font size="20.0" />
+            <Font size="35.0" />
          </font>
       </Button>
-      <Button fx:id="enterB" layoutX="425.0" layoutY="330.0" mnemonicParsing="false" onAction="#onEqualsClick" prefHeight="50.0" prefWidth="160.0" text="Enter">
+      <Button fx:id="enterB" layoutX="425.0" layoutY="330.0" mnemonicParsing="false" onAction="#onEqualsClick" prefHeight="50.0" prefWidth="160.0" style="-fx-background-color: lightgray;" text="Enter">
          <font>
-            <Font size="20.0" />
+            <Font size="23.0" />
          </font>
       </Button>
-      <TextField fx:id="display" alignment="CENTER_RIGHT" editable="false" maxWidth="1.7976931348623157E308" prefHeight="149.0" prefWidth="600.0">
+      <TextField fx:id="display" alignment="CENTER_RIGHT" editable="false" maxWidth="1.7976931348623157E308" prefHeight="149.0" prefWidth="600.0" style="-fx-background-color: gray; -fx-border-color: #2b2b2b; -fx-border-width: 5;">
          <font>
             <Font size="28.0" />
          </font>
       </TextField>
-      <Button fx:id="nineB" layoutX="355.0" layoutY="165.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" text="9">
+      <Button fx:id="nineB" layoutX="355.0" layoutY="165.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: lightgray;" text="9">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="sixB" layoutX="355.0" layoutY="220.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" text="6">
+      <Button fx:id="sixB" layoutX="355.0" layoutY="220.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: lightgray;" text="6">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="threeB" layoutX="355.0" layoutY="275.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" text="3">
+      <Button fx:id="threeB" layoutX="355.0" layoutY="275.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: lightgray;" text="3">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="twoB" layoutX="300.0" layoutY="275.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" text="2">
+      <Button fx:id="twoB" layoutX="300.0" layoutY="275.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: lightgray;" text="2">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="fiveB" layoutX="300.0" layoutY="220.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" text="5">
+      <Button fx:id="fiveB" layoutX="300.0" layoutY="220.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: lightgray;" text="5">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="eightB" layoutX="300.0" layoutY="165.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" text="8">
+      <Button fx:id="eightB" layoutX="300.0" layoutY="165.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: lightgray;" text="8">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="sevenB" layoutX="245.0" layoutY="165.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" text="7">
+      <Button fx:id="sevenB" layoutX="245.0" layoutY="165.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: lightgray;" text="7">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="fourB" layoutX="245.0" layoutY="220.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" text="4">
+      <Button fx:id="fourB" layoutX="245.0" layoutY="220.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: lightgray;" text="4">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="oneB" layoutX="245.0" layoutY="275.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" text="1">
+      <Button fx:id="oneB" layoutX="245.0" layoutY="275.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: lightgray;" text="1">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="zeroB" layoutX="245.0" layoutY="330.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="160.0" text="0">
+      <Button fx:id="zeroB" layoutX="245.0" layoutY="330.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="50.0" prefWidth="160.0" style="-fx-background-color: lightgray;" text="0">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="backB" layoutX="169.0" layoutY="164.0" mnemonicParsing="false" onAction="#onBackspaceClick" prefHeight="60.0" prefWidth="60.0" text="⌫">
+      <Button fx:id="backB" layoutX="169.0" layoutY="164.0" mnemonicParsing="false" onAction="#onBackspaceClick" prefHeight="60.0" prefWidth="60.0" style="-fx-background-color: lightgray;" text="⌫">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="clearB" layoutX="169.0" layoutY="233.0" mnemonicParsing="false" onAction="#onClearClick" prefHeight="60.0" prefWidth="60.0" text="C">
+      <Button fx:id="clearB" layoutX="169.0" layoutY="233.0" mnemonicParsing="false" onAction="#onClearClick" prefHeight="60.0" prefWidth="60.0" style="-fx-background-color: lightgray;" text="C">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="powerB" layoutX="96.0" layoutY="164.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="60.0" prefWidth="60.0" text="^">
+      <Button fx:id="powerB" layoutX="96.0" layoutY="164.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="60.0" prefWidth="60.0" style="-fx-background-color: lightgray;" text="^">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="powerB1" layoutX="96.0" layoutY="233.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="60.0" prefWidth="60.0" text="√">
+      <Button fx:id="powerB1" layoutX="96.0" layoutY="233.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="60.0" prefWidth="60.0" style="-fx-background-color: lightgray;" text="√">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="percentB" layoutX="23.0" layoutY="164.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="60.0" prefWidth="60.0" text="\%">
+      <Button fx:id="percentB" layoutX="23.0" layoutY="164.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="60.0" prefWidth="60.0" style="-fx-background-color: lightgray;" text="\%">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Button fx:id="piB" layoutX="23.0" layoutY="233.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="60.0" prefWidth="60.0" text="π">
+      <Button fx:id="piB" layoutX="23.0" layoutY="233.0" mnemonicParsing="false" onAction="#onOperatorClick" prefHeight="60.0" prefWidth="60.0" style="-fx-background-color: lightgray;" text="π">
          <font>
             <Font size="20.0" />
          </font>

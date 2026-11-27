@@ -18,6 +18,7 @@ public class CalcController {
     private void onDigitClick(ActionEvent e) {
         String digit = ((Button) e.getSource()).getText();
         display.appendText(digit);
+
     }
 
     @FXML
