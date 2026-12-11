@@ -1,6 +1,6 @@
 This is a basic Calculator JavaFX API
 
-To start up the API, please navigate to java/com.example.calculatorjfxapi/CalcController
+To start up the API, please navigate to java/com.example.calculatorjfxapi/Launcher
 
 Initial Launch 10/27/2026:
 Calculator API is basic can perform basic task such as addition, subtraction, multiplication, and division expressions
@@ -20,5 +20,8 @@ Update 11/19/2026:
 Added Percents and PI to the calculator
 Note: As of right now, you have to do 5 * PI instead of 5PI
 
-Update 11/27/2027
+Update 11/27/2026:
 Changed visuals of the calculator to be more distinguishable and appealing
+
+Update 12/11/2026:
+Updated the result to appear as a integer if no decimal needed.

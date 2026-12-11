@@ -8,6 +8,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import com.example.calculatorjfxapi.Calculator;
 
+import java.text.DecimalFormat;
+
 public class CalcController {
     @FXML
     private TextField display;
@@ -40,6 +42,8 @@ public class CalcController {
         display.setText("");
     }
 
+    private static final DecimalFormat FMT = new DecimalFormat("0.##########");
+
     @FXML
     private void onEqualsClick() {
         String text = display.getText();
@@ -48,7 +52,8 @@ public class CalcController {
         }
         try {
             double result = calculator.evaluate(text);
-            display.setText(String.valueOf(result));
+            String shown = FMT.format(result);
+            display.setText(shown);
         } catch (ArithmeticException | IllegalArgumentException ex) {
             ex.printStackTrace();
             display.setText("Error");
