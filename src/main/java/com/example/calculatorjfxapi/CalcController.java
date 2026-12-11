@@ -14,10 +14,17 @@ public class CalcController {
     @FXML
     private TextField display;
 
+    private boolean justEvaluated = false;
+    private String lastResult = "";
+
     private final Calculator calculator = new Calculator();
 
     @FXML
     private void onDigitClick(ActionEvent e) {
+        if (justEvaluated) {
+            display.setText("");
+            justEvaluated = false;
+        }
         String digit = ((Button) e.getSource()).getText();
         display.appendText(digit);
 
@@ -25,6 +32,10 @@ public class CalcController {
 
     @FXML
     private void onOperatorClick(ActionEvent e) {
+        if (justEvaluated) {
+            display.setText(lastResult);
+            justEvaluated = false;
+        }
         String operator = ((Button) e.getSource()).getText();
         display.appendText(operator);
     }
@@ -52,11 +63,18 @@ public class CalcController {
         }
         try {
             double result = calculator.evaluate(text);
+
+            if (Double.isNaN(result) || Double.isInfinite(result)) {
+                throw new ArithmeticException("Undefined result");
+            }
+
             String shown = FMT.format(result);
-            display.setText(shown);
+            display.setText(text + " = " + shown);
+            lastResult = shown;
         } catch (ArithmeticException | IllegalArgumentException ex) {
-            ex.printStackTrace();
             display.setText("Error");
+            lastResult = "";
         }
+        justEvaluated = true;
     }
 }

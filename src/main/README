@@ -25,3 +25,5 @@ Changed visuals of the calculator to be more distinguishable and appealing
 
 Update 12/11/2026:
 Updated the result to appear as a integer if no decimal needed.
+Also adjust the flow of inputting expressions. If an expression was just evaluated: onDigitClick will make the display
+blank first, or if onOperatorClick the display will show the previous result and the new operator.
