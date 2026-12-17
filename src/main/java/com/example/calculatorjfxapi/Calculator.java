@@ -58,10 +58,10 @@ public class Calculator {
         boolean negateNext = false;// true when there is a negative
         List<String> tokens = new ArrayList<>();
 
-        //for loop
+        //for each segment of the expression
         for (int i = 0; i < expression.length(); i++) {
             char ch = expression.charAt(i); //current character
-            //System.out.println("operator: " + ch + " code: " + (int) ch);
+            //System.out.println("operator: " + ch + " code: " + (int) ch); //tester
 
             if (Character.isDigit(ch)) {
                 number.append(ch); //builds number if still building
@@ -105,7 +105,7 @@ public class Calculator {
                     negateNext = false; // reset negate
                 }
 
-                tokens.add(String.valueOf(value));
+                tokens.add(String.valueOf(value)); //adds finished number to the list of strings
                 boolean isOperator = !Character.isDigit(ch) && ch != 'π' && ch != '%';
                 if (isOperator) {
                     tokens.add(String.valueOf(ch));
@@ -113,33 +113,34 @@ public class Calculator {
                 number.setLength(0);//resets for the next number
             }
         }
-        System.out.println(toPostFix(tokens));
-        return evaluatePostFix(toPostFix(tokens)); //answer
+        //System.out.println(toPostFix(tokens)); //tester
+        return evaluatePostFix(toPostFix(tokens)); //answer: turns into PostFix form then evaluates
     }
 
     private double evaluatePostFix(List<String> postFix) {
         Deque<Double> stack = new ArrayDeque<>();
 
         for (String token : postFix) {
+            //adds numbers until it reaches and operator
             if (!isOperator(token)) {
                 stack.push(Double.parseDouble(token));
                 continue;
             }
-
+            //stack must have at least 2 numbers before evaluating
             if (stack.size() < 2) {
                 throw new IllegalArgumentException("Missing number");
             }
 
             double b = stack.pop(); //right side
             double a = stack.pop(); //left side
-            stack.push(apply(a, token.charAt(0), b));
+            stack.push(apply(a, token.charAt(0), b)); //evaluates expression
         }
-
+        //should only have one item in the stack for the answer at the end
         if (stack.size() != 1) {
             throw new IllegalArgumentException("Invalid expression");
         }
 
-        return stack.pop();
+        return stack.pop(); //returns the answer to the equation
     }
 
     private List<String> toPostFix(List<String> tokens) {
@@ -148,37 +149,38 @@ public class Calculator {
 
         for (String token : tokens) {
             if (!isOperator(token)) {
-                output.add(token);
+                output.add(token); //numbers go straight to the output
                 continue;
             }
-
+            //Lets stronger operator go first into the output
             while (!stack.isEmpty() && shouldPop(stack.peek(), token)) {
                 output.add(stack.pop());
             }
             stack.push(token);
         }
         while (!stack.isEmpty()) {
-            output.add(stack.pop());
+            output.add(stack.pop()); //release everything
         }
 
-        return output;
+        return output; //returns postFix form
     }
 
     private boolean shouldPop(String top, String current) {
         if (precedence(top) > precedence(current)) {
-            return true;
+            return true; //if stronger, pop
         }
         if (precedence(top) == precedence(current) && !current.equals("^")) {
-            return true;
+            return true; //if same, pop
         }
         return false;
     }
 
     private boolean isOperator(String token) {
-        return token.length() == 1 && "+-*/^".contains(token);
+        return token.length() == 1 && "+-*/^".contains(token); //checks if it is an operator
     }
 
     private int precedence(String op) {
+        //adds a priority value to the operations
         return switch (op) {
             case "+", "-" -> 1;
             case "*", "/" -> 2;
