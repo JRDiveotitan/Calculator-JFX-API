@@ -61,6 +61,9 @@ public class CalcController {
         if (text.isEmpty()) {
             return;
         }
+        if (justEvaluated) {
+            return;
+        }
         try {
             double result = calculator.evaluate(text);
 

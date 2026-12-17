@@ -5,25 +5,73 @@ To start up the API, please navigate to java/com.example.calculatorjfxapi/Launch
 Initial Launch 10/27/2026:
 Calculator API is basic can perform basic task such as addition, subtraction, multiplication, and division expressions
 
+
 Update 11/1/2026:
 Added exponents (power button "^") to the calculator.
 
+
 Update 11/9/2026:
-Added roots to the calculator.
+Added square roots to the calculator.
 Bug found with negative numbers
+
 
 Update 11/17/2026:
 Added the ability to input negative numbers.
 They work properly with all current signs.
 
+
 Update 11/19/2026:
 Added Percents and PI to the calculator
 Note: As of right now, you have to do 5 * PI instead of 5PI
 
+
 Update 11/27/2026:
 Changed visuals of the calculator to be more distinguishable and appealing
 
+
 Update 12/11/2026:
 Updated the result to appear as a integer if no decimal needed.
-Also adjust the flow of inputting expressions. If an expression was just evaluated: onDigitClick will make the display
-blank first, or if onOperatorClick the display will show the previous result and the new operator.
+Also adjust the flow of inputting expressions. If an expression was just evaluated:
+onDigitClick will make the display blank first
+or
+if onOperatorClick the display will show the previous result and the new operator.
+
+
+Update 12/17/2026:
+Bug Fix:
+Bug found where clicking Enter again after a result (display showing `2+3 = 5`) caused an Error.
+ -Fixed by returning early in `onEqualsClick` when `justEvaluated` is true.
+
+Changes: moving away from left to right evaluating and moving to Order of Operations (PEMDAS)
+Before: 2+3x4 = 20
+Now: 2+3x4 = 14
+
+Removed from evaluate():
+ -double result = 0;
+ -char op = '+';
+ -result = apply(result, op, value);
+ -op = ch;
+
+Added to evaluate(): now builds a tokens list and returns evaluatePostFix(toPostFix(tokens))
+ -List<String> tokens = new ArrayList<>();
+ -tokens.add(String.valueOf(value));
+ -boolean isOperator = !Character.isDigit(ch) && ch != 'π' && ch != '%';
+ -if (isOperator) {
+    tokens.add(String.valueOf(ch);
+  }
+
+Added Helpers:
+ -isOperator(String token) - determines if the token is a number or an operation
+ -precedence(String op) - determines how strong the operator is to determine priority
+ -shouldPop(String top, String current) - determines which operator to use first by calling precedence()
+
+Important Methods:
+ -toPostFix(List<String> tokens) - takes the expression in "inFix" form and turns it into "postFix" form
+    example: 2+3x4 becomes 2 3 4 x +
+
+ -evaluatePostFix(List<String> postFix) - takes the postFix form and evaluates it
+    example: 2 3 4 x +
+    The numbers will get put into a stack as such top -> 4, 3, 2 <- bottom
+    When it reaches an operator (x) it will take the operator, pop the 2 latest numbers, and perform the operation
+    So 3 x 4 = 12, then after, 12 will be put back onto the stack as such top -> 12, 2 <- bottom
+    Then, 2 + 12 = 14, 14 will be put onto the stack, then, as the last number, will be popped off and returned

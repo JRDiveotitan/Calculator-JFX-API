@@ -1,5 +1,10 @@
 package com.example.calculatorjfxapi;
 
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.List;
+
 public class Calculator {
     public double add(double a, double b) {
         return a + b;
@@ -48,11 +53,10 @@ public class Calculator {
         //corrects operators
         expression = expression.replace("×", "*").replace("÷", "/").replace("−", "-");
 
-        double result = 0;//total result
-        char op = '+';//initial operator
         StringBuilder number = new StringBuilder();//collects digits of current number
         boolean rootNext = false;// true when the next number should be square-rooted
         boolean negateNext = false;// true when there is a negative
+        List<String> tokens = new ArrayList<>();
 
         //for loop
         for (int i = 0; i < expression.length(); i++) {
@@ -101,12 +105,86 @@ public class Calculator {
                     negateNext = false; // reset negate
                 }
 
-                result = apply(result, op, value);//runs calculation to total
-                op = ch;//remembers the operator
+                tokens.add(String.valueOf(value));
+                boolean isOperator = !Character.isDigit(ch) && ch != 'π' && ch != '%';
+                if (isOperator) {
+                    tokens.add(String.valueOf(ch));
+                }
                 number.setLength(0);//resets for the next number
             }
         }
-        return result; //answer
+        System.out.println(toPostFix(tokens));
+        return evaluatePostFix(toPostFix(tokens)); //answer
+    }
+
+    private double evaluatePostFix(List<String> postFix) {
+        Deque<Double> stack = new ArrayDeque<>();
+
+        for (String token : postFix) {
+            if (!isOperator(token)) {
+                stack.push(Double.parseDouble(token));
+                continue;
+            }
+
+            if (stack.size() < 2) {
+                throw new IllegalArgumentException("Missing number");
+            }
+
+            double b = stack.pop(); //right side
+            double a = stack.pop(); //left side
+            stack.push(apply(a, token.charAt(0), b));
+        }
+
+        if (stack.size() != 1) {
+            throw new IllegalArgumentException("Invalid expression");
+        }
+
+        return stack.pop();
+    }
+
+    private List<String> toPostFix(List<String> tokens) {
+        List<String> output = new ArrayList<>(); //the finished result
+        Deque<String> stack = new ArrayDeque<>(); //operators waiting their turn
+
+        for (String token : tokens) {
+            if (!isOperator(token)) {
+                output.add(token);
+                continue;
+            }
+
+            while (!stack.isEmpty() && shouldPop(stack.peek(), token)) {
+                output.add(stack.pop());
+            }
+            stack.push(token);
+        }
+        while (!stack.isEmpty()) {
+            output.add(stack.pop());
+        }
+
+        return output;
+    }
+
+    private boolean shouldPop(String top, String current) {
+        if (precedence(top) > precedence(current)) {
+            return true;
+        }
+        if (precedence(top) == precedence(current) && !current.equals("^")) {
+            return true;
+        }
+        return false;
+    }
+
+    private boolean isOperator(String token) {
+        return token.length() == 1 && "+-*/^".contains(token);
+    }
+
+    private int precedence(String op) {
+        return switch (op) {
+            case "+", "-" -> 1;
+            case "*", "/" -> 2;
+            case "^" -> 3;
+            default -> 0;
+        };
     }
 
     public double apply(double a, char op, double b) {
