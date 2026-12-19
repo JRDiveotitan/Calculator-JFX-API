@@ -75,3 +75,35 @@ Important Methods:
     When it reaches an operator (x) it will take the operator, pop the 2 latest numbers, and perform the operation
     So 3 x 4 = 12, then after, 12 will be put back onto the stack as such top -> 12, 2 <- bottom
     Then, 2 + 12 = 14, 14 will be put onto the stack, then, as the last number, will be popped off and returned
+
+
+Update 12/19/2026:
+Changes: added parentheses support
+Before: no way to group operations
+Now: (2+3)x4 = 20, 2x(3+4) = 14
+
+Added buttons:
+ -( and ) - both use onDigitClick, so pressing ( after a result starts a new expression
+
+Added to evaluate():
+ -boolean afterClose - true when the last token added was a )
+ -if (ch == '(') - adds ( as its own token
+ -sign check now includes !afterClose so (2+3)-1 is subtraction, not a negative
+ -finish block only adds a number if number has digits
+     Why? - after a ), the next operator has no number in front of it
+     example: in (2+3)x4, the 3 is used at the ), so number is empty when x arrives
+ -still throws "Missing number" for cases like 5++3
+
+Added to toPostFix():
+ -( is always pushed onto the stack
+ -) pops operators into the output until it reaches (, then throws the ( away
+ -precedence of ( is 0, so normal operators never pop it
+ -error if a ) has no matching ( or a ( is never closed
+     example: (2+3)x4
+     tokens:  ( 2 + 3 ) x 4
+     postFix: 2 3 + 4 x
+     Then: 2 + 3 = 5, then 5 x 4 = 20
+
+Known limitations:
+ --(2+3) and √(9) apply the - or √ to the first number inside the
+  parentheses instead of the whole group

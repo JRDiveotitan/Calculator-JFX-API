@@ -116,5 +116,15 @@
             <Font size="20.0" />
          </font>
       </Button>
+      <Button fx:id="powerB11" layoutX="96.0" layoutY="302.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="60.0" prefWidth="60.0" style="-fx-background-color: lightgray;" text=")">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Button>
+      <Button fx:id="powerB111" layoutX="23.0" layoutY="302.0" mnemonicParsing="false" onAction="#onDigitClick" prefHeight="60.0" prefWidth="60.0" style="-fx-background-color: lightgray;" text="(">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Button>
    </children>
 </Pane>

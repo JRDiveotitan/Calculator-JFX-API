@@ -61,10 +61,16 @@ public class Calculator {
         //for each segment of the expression
         for (int i = 0; i < expression.length(); i++) {
             char ch = expression.charAt(i); //current character
+            boolean afterClose = !tokens.isEmpty() && tokens.get(tokens.size() - 1).equals(")");
             //System.out.println("operator: " + ch + " code: " + (int) ch); //tester
 
             if (Character.isDigit(ch)) {
                 number.append(ch); //builds number if still building
+            }
+
+            if (ch == '(') {
+                tokens.add("(");
+                continue;
             }
 
             if (ch == '√') {
@@ -72,7 +78,7 @@ public class Calculator {
                 continue; // skip the rest of this iteration
             }
 
-            if (ch == '-' && number.length() == 0) {
+            if (ch == '-' && number.length() == 0 && !afterClose) {
                 negateNext = !negateNext;
                 continue;
             }
@@ -95,17 +101,20 @@ public class Calculator {
 
             //Hit an operator OR reached last character
             if ((!Character.isDigit(ch) && ch != 'π' && ch != '%') || i == expression.length() - 1) {
-                double value = Double.parseDouble(number.toString());//converts digits to a number
-                if (rootNext) {
-                    value = root(value);
-                    rootNext = false; // reset root
+                if (number.length() > 0) {
+                    double value = Double.parseDouble(number.toString());//converts digits to a number
+                    if (rootNext) {
+                        value = root(value);
+                        rootNext = false; // reset root
+                    }
+                    if (negateNext) {
+                        value = -value;
+                        negateNext = false; // reset negate
+                    }
+                    tokens.add(String.valueOf(value)); //adds finished number to the list of strings
+                } else if (!afterClose) {
+                    throw new IllegalArgumentException("Missing Number");
                 }
-                if (negateNext) {
-                    value = -value;
-                    negateNext = false; // reset negate
-                }
-
-                tokens.add(String.valueOf(value)); //adds finished number to the list of strings
                 boolean isOperator = !Character.isDigit(ch) && ch != 'π' && ch != '%';
                 if (isOperator) {
                     tokens.add(String.valueOf(ch));
@@ -148,6 +157,21 @@ public class Calculator {
         Deque<String> stack = new ArrayDeque<>(); //operators waiting their turn
 
         for (String token : tokens) {
+            if (token.equals("(")) {
+                stack.push(token);
+                continue;
+            }
+            if (token.equals(")")) {
+                //need to release everything inside the ()
+                while (!stack.isEmpty() && !stack.peek().equals("(")) {
+                    output.add(stack.pop());
+                }
+                if (stack.isEmpty()) {
+                    throw new IllegalArgumentException("Missing (");
+                }
+                stack.pop();
+                continue;
+            }
             if (!isOperator(token)) {
                 output.add(token); //numbers go straight to the output
                 continue;
@@ -159,9 +183,12 @@ public class Calculator {
             stack.push(token);
         }
         while (!stack.isEmpty()) {
-            output.add(stack.pop()); //release everything
+            String op = stack.pop();
+            if (op.equals("(")) {
+                throw new IllegalArgumentException("Missing )");
+            }
+            output.add(op); //release everything
         }
-
         return output; //returns postFix form
     }
 
