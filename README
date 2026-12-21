@@ -4,6 +4,7 @@ A calculator built from scratch in Java with a JavaFX interface. The math
 engine (`Calculator.java`) is a standalone API with no JavaFX code; the UI
 just calls it.
 
+![Calculator](Screenshot.png)
 
 How it works:
 
