@@ -62,7 +62,6 @@ public class Calculator {
         for (int i = 0; i < expression.length(); i++) {
             char ch = expression.charAt(i); //current character
             boolean afterClose = !tokens.isEmpty() && tokens.get(tokens.size() - 1).equals(")");
-            //System.out.println("operator: " + ch + " code: " + (int) ch); //tester
 
             if (Character.isDigit(ch)) {
                 number.append(ch); //builds number if still building
@@ -75,7 +74,7 @@ public class Calculator {
 
             if (ch == '√') {
                 rootNext = true;
-                continue; // skip the rest of this iteration
+                continue;
             }
 
             if (ch == '-' && number.length() == 0 && !afterClose) {
@@ -122,7 +121,6 @@ public class Calculator {
                 number.setLength(0);//resets for the next number
             }
         }
-        //System.out.println(toPostFix(tokens)); //tester
         return evaluatePostFix(toPostFix(tokens)); //answer: turns into PostFix form then evaluates
     }
 

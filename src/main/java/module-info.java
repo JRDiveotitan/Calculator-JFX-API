@@ -3,6 +3,6 @@ module com.example.calculatorjfxapi {
     requires javafx.fxml;
 
 
-    opens com.example.calculatorjfxapi to javafx.fxml;
+    opens com.example.calculatorjfxapi;
     exports com.example.calculatorjfxapi;
 }
