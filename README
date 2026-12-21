@@ -5,13 +5,6 @@ engine (`Calculator.java`) is a standalone API with no JavaFX code; the UI
 just calls it.
 
 
-How to run:
-
-Run `Launcher.java`, located in
-`src/main/java/com/example/calculatorjfxapi/`.
-Or, from the Maven panel: Plugins → javafx → `javafx:run`.
-
-
 How it works:
 
 Evaluating an expression happens in three steps:
@@ -35,7 +28,9 @@ src/main/resources/com/example/calculatorjfxapi/
 └── calc-view.fxml         # layout made in Scene Builder
 src/test/java/com/example/calculatorjfxapi/
 └── CalculatorTest.java    # JUnit 5 tests
-How to run
+
+
+How to run:
 
 Requirements: JDK 21 or newer. JavaFX and JUnit are downloaded automatically by Maven.
 
@@ -48,7 +43,8 @@ Command line: mvnw.cmd test (Windows) or ./mvnw test (Mac/Linux)
 
 The 12 tests cover precedence, exponent associativity, parentheses, negatives, square roots, percents, π, and the error cases.
 
-Known limitations
+
+Known limitations:
 -(2+3) and √(9) apply the - or √ to the first number inside the parentheses instead of the whole group.
 -2^2 gives 4 instead of −4, because the negative sign is attached to the number before the exponent runs.
 No implicit multiplication: 2π and 2(3) need an explicit ×.
