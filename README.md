@@ -53,4 +53,4 @@ The 12 tests cover precedence, exponent associativity, parentheses, negatives, s
 No implicit multiplication: 2π and 2(3) need an explicit ×.
 
 
-## CHANGELOG.md
+## [CHANGELOG.md](https://github.com/JRDiveotitan/Calculator-JFX-API/blob/4dd8e99a94a302864be508cd715d3b96f459aaa4/CHANGELOG.md)
