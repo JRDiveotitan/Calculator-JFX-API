@@ -1,7 +1,7 @@
 ## Changelog
 
 Initial Launch 10/27/2026:
-Calculator API is basic can perform basic task such as addition, subtraction, multiplication, and division expressions
+Calculator API can perform basic tasks such as addition, subtraction, multiplication, and division expressions
 
 
 Update 11/1/2026:
